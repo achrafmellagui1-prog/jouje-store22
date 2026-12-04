@@ -8,7 +8,7 @@
 <meta property="og:title" content="Jouje Store – Sandales Birkenstock, 2 paires = 300 DH">
 <meta property="og:description" content="Choisissez votre couleur et votre pointure. Paiement à la livraison.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="k7el.jpeg">
+<meta property="og:image" content="images/k7el.jpeg">
 <meta name="theme-color" content="#24352B">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -163,7 +163,7 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:var(--err)}
   <div class="hero-copy">
     <span class="offer-pill">✦ Offre exclusive · 2 paires = 300 DH</span>
     <h1>Le confort qui marche avec votre style.</h1>
-    <p>Découvrez nos sandales . Choisissez vos couleurs et vos pointures en quelques clics, recevez votre commande chez vous et payez à la livraison.</p>
+    <p>Découvrez nos sandales. Choisissez vos couleurs et vos pointures en quelques clics, recevez votre commande chez vous et payez à la livraison.</p>
     <a class="btn" href="#modeles">Découvrir la collection <span aria-hidden="true">→</span></a>
   </div>
   <div class="hero-visual">
@@ -402,10 +402,21 @@ $("sz").addEventListener("click", e => {
 });
 function check(){ $("confirm").disabled = !(color && size); }
 
-$("offer").onchange = () => { $("second").hidden = !$("offer").checked; };
+function renderRecap(){
+  const two = $("offer").checked;
+  const total = two ? OFFER_PRICE : cur.price;
+  $("recap").innerHTML = `<b>${cur.name}</b> · ${color.name} · pointure ${size}` +
+    (two ? `<br>2e paire : ${$("c2").value} · pointure ${$("s2z").value}` : "") +
+    `<br><b>Total : ${total} ${CURRENCY}</b>`;
+}
+$("offer").onchange = () => { $("second").hidden = !$("offer").checked; renderRecap(); };
+$("c2").onchange = $("s2z").onchange = renderRecap;
 
 $("confirm").onclick = () => {
-  $("recap").innerHTML = `<b>${cur.name}</b> · ${color.name} · pointure ${size} · ${cur.price} ${CURRENCY}`;
+  const other = cur.colors.find(c => c !== color);
+  if(other) $("c2").value = other.name;
+  $("s2z").value = size;
+  renderRecap();
   show("s2");
 };
 $("back").onclick = () => show("s1");
